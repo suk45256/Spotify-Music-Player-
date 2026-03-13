@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spotify Music Player</title>
+
+
+<style>
+body{
+    background:#121212;
+    font-family:Arial;
+    color:white;
+    text-align:center;
+}
+
+
+.container{
+    width:350px;
+    margin:auto;
+    margin-top:50px;
+    background:#1db954;
+    padding:20px;
+    border-radius:10px;
+}
+
+
+img{
+    width:200px;
+    height:200px;
+    border-radius:10px;
+}
+
+
+.controls button{
+    margin:10px;
+    padding:10px 15px;
+    font-size:18px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+
+.controls button:hover{
+    background:#333;
+    color:white;
+}
+
+
+.progress{
+    width:100%;
+}
+</style>
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Spotify Music Player</h2>
+
+
+<img id="cover" src="https://i.scdn.co/image/ab67616d0000b273e0b6e6d9cfa5c7d07212e726">
+
+
+<h3 id="title">Song Title</h3>
+
+
+<audio id="audio"></audio>
+
+
+<input type="range" id="progress" class="progress" value="0">
+
+
+<div class="controls">
+<button onclick="prevSong()">⏮</button>
+<button onclick="playPause()">▶ / ⏸</button>
+<button onclick="nextSong()">⏭</button>
+</div>
+
+
+</div>
+
+
+<script>
+
+
+let songs = [
+{
+title:"Song 1",
+file:"song1.mp3",
+cover:"https://i.scdn.co/image/ab67616d0000b273e0b6e6d9cfa5c7d07212e726"
+},
+
+
+{
+title:"Song 2",
+file:"song2.mp3",
+cover:"https://upload.wikimedia.org/wikipedia/en/3/3d/Taylor_Swift_-_1989.png"
+},
+
+
+{
+title:"Song 3",
+file:"song3.mp3",
+cover:"https://upload.wikimedia.org/wikipedia/en/9/9e/ImagineDragonsEvolve.jpg"
+}
+];
+
+
+let audio = document.getElementById("audio");
+let title = document.getElementById("title");
+let cover = document.getElementById("cover");
+let progress = document.getElementById("progress");
+
+
+let currentSong = 0;
+
+
+function loadSong(song){
+audio.src = song.file;
+title.innerText = song.title;
+cover.src = song.cover;
+}
+
+
+loadSong(songs[currentSong]);
+
+
+function playPause(){
+if(audio.paused){
+audio.play();
+}else{
+audio.pause();
+}
+}
+
+
+function nextSong(){
+currentSong++;
+if(currentSong >= songs.length){
+currentSong = 0;
+}
+loadSong(songs[currentSong]);
+audio.play();
+}
+
+
+function prevSong(){
+currentSong--;
+if(currentSong < 0){
+currentSong = songs.length - 1;
+}
+loadSong(songs[currentSong]);
+audio.play();
+}
+
+
+audio.addEventListener("timeupdate", ()=>{
+progress.value = (audio.currentTime / audio.duration) * 100;
+});
+
+
+progress.addEventListener("input", ()=>{
+audio.currentTime = (progress.value / 100) * audio.duration;
+});
+
+
+</script>
+
+
+</body>
+</html>
